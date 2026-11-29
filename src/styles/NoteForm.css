@@ -1,0 +1,140 @@
+.form-body {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.field label,
+.field legend {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.char-count {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 130px;
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--primary-soft);
+}
+
+.field.has-error input,
+.field.has-error textarea {
+  border-color: var(--danger);
+}
+
+.field.has-error input:focus,
+.field.has-error textarea:focus {
+  box-shadow: 0 0 0 4px var(--danger-soft);
+}
+
+.error-text {
+  color: var(--danger);
+  font-size: 0.83rem;
+  font-weight: 500;
+}
+
+.form-hint {
+  font-size: 0.83rem;
+  color: var(--text-muted);
+}
+
+/* ----- Colour picker ----- */
+.color-field {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.color-field legend {
+  margin-bottom: 8px;
+  padding: 0;
+}
+
+.color-options {
+  display: flex;
+  gap: 12px;
+}
+
+.color-swatch {
+  position: relative;
+  cursor: pointer;
+}
+
+.color-swatch input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.swatch-dot {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.color-swatch:hover .swatch-dot {
+  transform: scale(1.1);
+}
+
+.color-swatch input:checked + .swatch-dot {
+  box-shadow: 0 0 0 3px var(--bg-elevated), 0 0 0 5px currentColor;
+}
+
+.color-swatch input:focus-visible + .swatch-dot {
+  outline: 3px solid var(--primary);
+  outline-offset: 4px;
+}
+
+.swatch-indigo { color: var(--indigo); }
+.swatch-emerald { color: var(--emerald); }
+.swatch-amber { color: var(--amber); }
+.swatch-rose { color: var(--rose); }
+.swatch-sky { color: var(--sky); }
+
+.swatch-indigo .swatch-dot { background: var(--indigo); }
+.swatch-emerald .swatch-dot { background: var(--emerald); }
+.swatch-amber .swatch-dot { background: var(--amber); }
+.swatch-rose .swatch-dot { background: var(--rose); }
+.swatch-sky .swatch-dot { background: var(--sky); }
+
+.swatch-dot svg {
+  color: #fff;
+}
